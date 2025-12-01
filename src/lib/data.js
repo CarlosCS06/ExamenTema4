@@ -4,110 +4,119 @@ import { db } from '@/lib/db'
 
 
 
-// BASE DE DATOS
+// ---------------------------------------------------------
+// BASE DE DATOS – AUTORES
+// ---------------------------------------------------------
 
-export async function obtenerAlumnosDB(query) {
-    const sql = 'select * from `alumnos` where nombre like ?';
-    const values = ["%" + query + "%"]
-    // const values = ['%teclado%', "%a%"]
-    const [alumnos] = await db.query(sql, values);
+export async function obtenerAutoresDB(query) {
+    const sql = 'SELECT * FROM `autores` WHERE nombre LIKE ?';
+    const values = ["%" + query + "%"];
+    const [autores] = await db.query(sql, values);
 
-    // Introducimos un retardo artificial
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    // Retardo artificial (2 segundos)
+    await new Promise(resolve => setTimeout(resolve, 2000));
 
-    return alumnos
+    return autores;
 }
 
 
-export async function obtenerAlumnoDB(id) {
-    const sql = 'select * from alumnos where id = ?';
-    const values = [id]
+export async function obtenerAutorDB(id) {
+    const sql = 'SELECT * FROM autores WHERE id = ?';
+    const values = [id];
     const [rows] = await db.query(sql, values);
 
-    // Introducimos un retardo artificial
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    // Retardo artificial (2 segundos)
+    await new Promise(resolve => setTimeout(resolve, 2000));
 
-    return rows[0]
+    return rows[0];
 }
 
 
-export async function obtenerProfesoresDB(query) {
-    const sql = 'select * from `profesores` where nombre like ?';
-    const values = ["%" + query + "%"]
-    // const values = ['%teclado%', "%a%"]
-    const [profesores] = await db.query(sql, values);
 
-    // Introducimos un retardo artificial
-    await new Promise(resolve => setTimeout(resolve, 2000))
+// ---------------------------------------------------------
+// BASE DE DATOS – LIBROS
+// ---------------------------------------------------------
 
-    return profesores
+export async function obtenerLibrosDB(query) {
+    const sql = 'SELECT * FROM `libros` WHERE titulo LIKE ?';
+    const values = ["%" + query + "%"];
+    const [libros] = await db.query(sql, values);
+
+    // Retardo artificial (2 segundos)
+    await new Promise(resolve => setTimeout(resolve, 2000));
+
+    return libros;
 }
 
 
-export async function obtenerProfesorDB(id) {
-    const sql = 'select * from profesores where id = ?';
-    const values = [id]
+export async function obtenerLibroDB(id) {
+    const sql = 'SELECT * FROM libros WHERE id = ?';
+    const values = [id];
     const [rows] = await db.query(sql, values);
 
-    // Introducimos un retardo artificial
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    // Retardo artificial (2 segundos)
+    await new Promise(resolve => setTimeout(resolve, 2000));
 
-    return rows[0]
+    return rows[0];
 }
 
 
 
 
 
-// API
+// ---------------------------------------------------------
+// API – AUTORES
+// ---------------------------------------------------------
+
+export async function obtenerAutoresAPI(query) {
+    const response = await fetch('http://localhost:3001/autores');
+    const autores = await response.json();
+
+    // No hace falta retardo aquí (solo en insertar/modificar)
+    return autores.filter(a => 
+        a.nombre.toLowerCase().includes(query.toLowerCase())
+    );
+}
 
 
-export async function obtenerAlumnosAPI(query) {
-    const response = await fetch('http://localhost:3001/alumnos')
-    const alumnos = await response.json()
+export async function obtenerAutorAPI(id) {
+    const response = await fetch('http://localhost:3001/autores/' + id);
+    if (!response.ok) return null;
+    
+    const autor = await response.json();
 
-    // Introducimos un retardo artificial
-    // await new Promise(resolve => setTimeout(resolve, 2000))
+    // Retardo artificial
+    await new Promise(resolve => setTimeout(resolve, 2000));
 
-    return alumnos.filter(a => a.nombre.toLowerCase().includes(query))
+    return autor;
 }
 
 
 
-export async function obtenerAlumnoAPI(id) {
-    const response = await fetch('http://localhost:3001/alumnos/' + id)
-    if (!response.ok) return null
-    const alumno = await response.json()
 
-    // Introducimos un retardo artificial
-    await new Promise(resolve => setTimeout(resolve, 2000))
 
-    return alumno
+// ---------------------------------------------------------
+// API – LIBROS
+// ---------------------------------------------------------
+
+export async function obtenerLibrosAPI(query) {
+    const response = await fetch('http://localhost:3001/libros');
+    const libros = await response.json();
+
+    return libros.filter(l =>
+        l.titulo.toLowerCase().includes(query.toLowerCase())
+    );
 }
 
 
+export async function obtenerLibroAPI(id) {
+    const response = await fetch('http://localhost:3001/libros/' + id);
+    if (!response.ok) return null;
 
-export async function obtenerProfesoresAPI(query) {
-    const response = await fetch('http://localhost:3001/profesores')
-    const profesores = await response.json()
+    const libro = await response.json();
 
-    // Introducimos un retardo artificial
-    // await new Promise(resolve => setTimeout(resolve, 2000))
+    // Retardo artificial
+    await new Promise(resolve => setTimeout(resolve, 2000));
 
-    return profesores.filter(a => a.nombre.toLowerCase().includes(query))
+    return libro;
 }
-
-
-
-export async function obtenerProfesorAPI(id) {
-    const response = await fetch('http://localhost:3001/profesores/' + id)
-    if (!response.ok) return null
-    const profesor = await response.json()
-
-    // Introducimos un retardo artificial
-    await new Promise(resolve => setTimeout(resolve, 2000))
-
-    return profesor
-}
-
-
