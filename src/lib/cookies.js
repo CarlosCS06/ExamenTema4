@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 
-const EXPIRE_TIME = 5 * 60 * 1000; // 5 minutos (en ms)
+const EXPIRE_TIME = 5 * 60 * 1000; //en 5 minutos expira
 
 
 // ========================================================
@@ -8,7 +8,7 @@ const EXPIRE_TIME = 5 * 60 * 1000; // 5 minutos (en ms)
 // ========================================================
 
 export async function getCookie(name) {
-  const cookieStore = await cookies();   // NextJS 15 → await cookies()
+  const cookieStore = await cookies();  
 
   const session = cookieStore.get(name)?.value;
   if (!session) return null;
@@ -33,7 +33,7 @@ export async function setCookie(name, value) {
 
   cookieStore.set({
     name,
-    value: JSON.stringify(value),   // ⬅ Solo guardamos lo necesario (usuario)
+    value: JSON.stringify(value),  
     expires,
     httpOnly: true,
     path: "/"
@@ -51,7 +51,7 @@ export function updateCookie(name, value) {
 
   return {
     name,
-    value: JSON.stringify(value),  // ⬅ No metemos el expires dentro del JSON
+    value: JSON.stringify(value), 
     expires,
     httpOnly: true,
     path: "/"

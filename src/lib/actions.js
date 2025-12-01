@@ -60,7 +60,7 @@ export async function eliminarAutorDB(formData) {
 
 export async function nuevoLibroDB(formData) {
 
-    await new Promise(r => setTimeout(r, 2000)); // ← Retardo obligatorio examen
+    await new Promise(r => setTimeout(r, 2000)); 
 
     const titulo = formData.get('titulo')
     const editorial = formData.get('editorial')
