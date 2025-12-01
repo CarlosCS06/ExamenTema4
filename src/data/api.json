@@ -1,48 +1,49 @@
 {
-  "alumnos": [
+  "autores": [
     {
-      "id": "1",
-      "nombre": "José",
-      "localidad": "Montilla",
-      "fecha_nacimiento": "2000-01-01",
-      "createdAt": "2024-10-23T10:56:35.101Z"
+      "id": 1,
+      "nombre": "Gabriel García Márquez",
+      "lugar_nacimiento": "Aracataca",
+      "premio_nobel": true,
+      "createdAt": "2025-01-01T10:00:00Z"
     },
     {
-      "id": "2",
-      "nombre": "Juan",
-      "localidad": "Lucena",
-      "fecha_nacimiento": "2000-01-01",
-      "createdAt": "2025-11-06T12:22:34.096Z"
+      "id": 2,
+      "nombre": "Miguel de Cervantes",
+      "lugar_nacimiento": "Alcalá de Henares",
+      "premio_nobel": false,
+      "createdAt": "2025-01-02T10:00:00Z"
     },
     {
-      "id": "3",
-      "nombre": "Ana",
-      "localidad": "Aguilar",
-      "fecha_nacimiento": "2000-01-01",
-      "createdAt": "2025-11-06T12:50:07.914Z"
+      "id": 3,
+      "nombre": "Toni Morrison",
+      "lugar_nacimiento": "Lorain",
+      "premio_nobel": true,
+      "createdAt": "2025-01-03T10:00:00Z"
     }
   ],
-  "profesores": [
+
+  "libros": [
     {
-      "id": "1",
-      "nombre": "José Profe",
-      "especialidad": "Matemáticas",
-      "estado_civil": "Casado",
-      "createdAt": "2024-10-23T10:56:35.101Z"
+      "id": 1,
+      "titulo": "Cien años de soledad",
+      "editorial": "Sudamericana",
+      "fecha_publicacion": "1967-05-30",
+      "createdAt": "2025-02-01T11:00:00Z"
     },
     {
-      "nombre": "Juan Profe",
-      "especialidad": "Matemáticas",
-      "estado_civil": "Soltero",
-      "createdAt": "2025-11-06T12:22:34.096Z",
-      "id": "2"
+      "id": 2,
+      "titulo": "Don Quijote de la Mancha",
+      "editorial": "Francisco de Robles",
+      "fecha_publicizacion": "1605-01-16",
+      "createdAt": "2025-02-02T11:00:00Z"
     },
     {
-      "id": "3",
-      "nombre": "Ana Profe",
-      "especialidad": "Lengua",
-      "estado_civil": "Casado",
-      "createdAt": "2025-11-06T12:50:07.914Z"
+      "id": 3,
+      "titulo": "Beloved",
+      "editorial": "Alfred A. Knopf",
+      "fecha_publicacion": "1987-09-16",
+      "createdAt": "2025-02-03T11:00:00Z"
     }
   ]
 }
