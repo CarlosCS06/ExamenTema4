@@ -2,11 +2,11 @@ import { Suspense } from "react";
 import Link from "next/link";
 
 import Fallback from "@/components/fallback";
-import Profesores from "@/components/api-profesores";
-import ProfesorNuevoAPI from "@/components/api-profesor-nuevo";
+import Libros from "@/components/api-libros";
+import LibroNuevoAPI from "@/components/api-libro-nuevo";
 
 
-async function PaginaProfesores({ searchParams }) {
+async function PaginaLibros({ searchParams }) {
     let { query } = await searchParams
     query ??= ''
 
@@ -15,17 +15,16 @@ async function PaginaProfesores({ searchParams }) {
             <Link href="/" className="fixed text-4xl p-2 bg-orange-300 rounded-full">🏠</Link>
 
             <h1 className='py-10 text-3xl text-blue-500 text-center border-b-4 border-b-blue-500'>
-                API REST
+                API REST – LIBROS
             </h1>
 
-            <ProfesorNuevoAPI />
-
+            <LibroNuevoAPI />
 
             <Suspense fallback={<Fallback>Obteniendo datos ... </Fallback>}>
-                <Profesores query={query} />
+                <Libros query={query} />
             </Suspense>
         </section>
     );
 }
 
-export default PaginaProfesores;
+export default PaginaLibros;

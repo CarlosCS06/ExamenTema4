@@ -2,11 +2,11 @@ import { Suspense } from "react";
 import Link from "next/link";
 
 import Fallback from "@/components/fallback";
-import Alumnos from "@/components/api-alumnos";
-import AlumnoNuevoAPI from "@/components/api-alumno-nuevo";
+import Autores from "@/components/api-autores";
+import AutorNuevoAPI from "@/components/api-autor-nuevo";
 
 
-async function AlumnosPage({ searchParams }) {
+async function AutoresPage({ searchParams }) {
     let { query } = await searchParams
     query ??= ''
 
@@ -15,17 +15,16 @@ async function AlumnosPage({ searchParams }) {
             <Link href="/" className="fixed text-4xl p-2 bg-orange-300 rounded-full">🏠</Link>
 
             <h1 className='py-10 text-3xl text-blue-500 text-center border-b-4 border-b-blue-500'>
-                API REST
+                API REST – AUTORES
             </h1>
 
-            <AlumnoNuevoAPI />
-
+            <AutorNuevoAPI />
 
             <Suspense fallback={<Fallback>Obteniendo datos ... </Fallback>}>
-                <Alumnos query={query} />
+                <Autores query={query} />
             </Suspense>
         </section>
     );
 }
 
-export default AlumnosPage;
+export default AutoresPage;
